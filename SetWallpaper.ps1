@@ -1,6 +1,8 @@
 # 設定
-$specialWallpaper = "C:\Pictures\special.jpg"   # 特別な壁紙
-$defaultWallpaper = "C:\Pictures\default.jpg"   # 元の壁紙
+# 壁紙のパスは環境ごとに違うので、Git に入れない config.psd1 から読む
+$config = Import-PowerShellDataFile -Path (Join-Path $PSScriptRoot "config.psd1")
+$specialWallpaper = $config.SpecialWallpaper   # 特別な壁紙
+$defaultWallpaper = $config.DefaultWallpaper   # 元の壁紙
 $startDate = [datetime]"2026-04-01"             # サイクル基準日
 $cycleDate = 3                                  # 周期
 

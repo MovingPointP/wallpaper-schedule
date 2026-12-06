@@ -7,6 +7,8 @@
 ```
 wallpaper-schedule/
 ├── SetWallpaper.ps1
+├── config.example.psd1  # 壁紙のパスの見本
+├── config.psd1          # 壁紙のパス（各自で作る。Git に入れない）
 ├── README.md
 └── img/
     ├── special.png   # 特別な壁紙
@@ -15,11 +17,22 @@ wallpaper-schedule/
 
 ## 設定
 
+### 壁紙のパス
+
+`config.example.psd1` を `config.psd1` という名前でコピーし、壁紙のパスを書き換えてください。`config.psd1` は `.gitignore` に入っているので、Git には入りません。
+
+```powershell
+@{
+    SpecialWallpaper = "C:\Pictures\special.jpg"   # 周期の1日目に表示する壁紙
+    DefaultWallpaper = "C:\Pictures\default.jpg"   # それ以外の日の壁紙
+}
+```
+
+### 周期
+
 `SetWallpaper.ps1` の冒頭にある以下の変数を編集してください。
 
 ```powershell
-$specialWallpaper = "C:\Pictures\special.jpg"   # 3日に1回表示する壁紙
-$defaultWallpaper = "C:\Pictures\default.jpg"   # 通常時の壁紙
 $startDate = [datetime]"2026-04-01"            # サイクルの基準日
 $cycleDate = 3                                 # 周期（日数）
 ```

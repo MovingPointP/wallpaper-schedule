@@ -56,8 +56,17 @@ powershell -ExecutionPolicy Bypass -File "C:\...\SetWallpaper.ps1"
 
 | 項目 | 値 |
 |---|---|
-| プログラム | `powershell.exe` |
-| 引数 | `-ExecutionPolicy Bypass -File "C:\...\SetWallpaper.ps1"` |
+| プログラム | `conhost.exe` |
+| 引数 | `--headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\...\SetWallpaper.ps1"` |
+
+`conhost.exe --headless` を通すと、実行のたびにターミナルのウィンドウが開かない。`powershell.exe` を直接指定すると、毎回ウィンドウが開く（`-WindowStyle Hidden` を付けても一瞬表示される）。なお `--headless` は Microsoft が文書化していないオプション。
+
+作成済みのタスクを書き換えるときは、管理者の PowerShell で次を実行する。
+
+```powershell
+$a = New-ScheduledTaskAction -Execute 'conhost.exe' -Argument '--headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\...\SetWallpaper.ps1"'
+Set-ScheduledTask -TaskName 'WallpaperSchedule' -Action $a
+```
 
 ### トリガーの設定
 
